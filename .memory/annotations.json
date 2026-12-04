@@ -1,0 +1,602 @@
+[
+  {
+    "relativePath": "README.md",
+    "summary": "Документация project-memory: назначение, быстрый старт, конфигурация .memory, команды CLI, поиск и аннотации агента.",
+    "role": "doc",
+    "contentHash": "0d3a2c95e983821db93a2849492af552b51e2db9c21ae3b7b6f82350b556461a",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:12:20.858Z"
+  },
+  {
+    "relativePath": "package.json",
+    "summary": "Манифест npm-пакета project-memory: зависимости, скрипты сборки и тестов, точка входа CLI",
+    "role": "config",
+    "contentHash": "367fbd4492434917ad194ef873e0ddd2a7015005265f9c76ecc1c4e4c3033ce0",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:58.563Z"
+  },
+  {
+    "relativePath": "skills/project-memory/SKILL.md",
+    "summary": "Навык project-memory: порядок поиска по индексу вместо перечитывания репозитория, правила переиндексации и аннотаций файлов",
+    "role": "doc",
+    "contentHash": "c796da2dd21e7bab8b10c9dbb083489c4082f21d8b9675eb0640dc833d97b114",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:30:03.817Z"
+  },
+  {
+    "relativePath": "src/cli/agents.ts",
+    "summary": "Регистрация MCP-сервера project-memory в конфигах агентов (Claude, Junie, Codex, OpenCode) с идемпотентной записью и сохранением чужих серверов.",
+    "role": "module",
+    "contentHash": "5685721ebaf44528004bd13620a2c21db31d2289dad87e73670080cdd840ac5c",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:03:44.695Z"
+  },
+  {
+    "relativePath": "src/cli/commands/doctor.ts",
+    "summary": "Команда memory doctor: проверяет версию Node, Docker compose, git-репозиторий и состояние сервисов",
+    "role": "module",
+    "contentHash": "d58d9ab102c85dd5ea37bb301cd224c4f335490aae9f91ad84b8bc666d8df72e",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:17.725Z"
+  },
+  {
+    "relativePath": "src/cli/commands/indexing.ts",
+    "summary": "CLI-команды sync, reindex и watch: полная синхронизация индекса и наблюдение за изменениями файлов через chokidar",
+    "role": "module",
+    "contentHash": "767c7e41ab6105d7a4389e073fdbff6728c6e4ddc7c3f2cd4795b653ef359774",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:20.303Z"
+  },
+  {
+    "relativePath": "src/cli/commands/init.ts",
+    "summary": "Команда memory init: создаёт каркас .memory, запускает сервисы Docker, выполняет первичную синхронизацию и проверку поиска",
+    "role": "module",
+    "contentHash": "b7145224114d601e3b88101b03d32dacebadeb129ff0c50d81f0cd763884a5b7",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:22.752Z"
+  },
+  {
+    "relativePath": "src/cli/commands/lifecycle.ts",
+    "summary": "Команды memory start, stop и status: управление Docker-сервисами и вывод состояния проекта, в том числе в JSON",
+    "role": "module",
+    "contentHash": "c85bf448f017dde8cbadb772eff521a89b43a595bd14ced643d346542f1aefb4",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:24.999Z"
+  },
+  {
+    "relativePath": "src/cli/commands/mcp-install.ts",
+    "summary": "Команда memory mcp install: интерактивный или по списку выбор агентов и запись MCP-конфигов в проект или глобально.",
+    "role": "entry",
+    "contentHash": "f1d92b433531a33a505bd5c9303fc80d1127404f582347f9cf6c109570edf8b8",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:03:47.792Z"
+  },
+  {
+    "relativePath": "src/cli/commands/search.ts",
+    "summary": "CLI-команды search, docs и mcp: вывод результатов поиска (пути, аннотации, сниппеты) и запуск MCP-сервера по stdio.",
+    "role": "entry",
+    "contentHash": "01b2714d101bad28f10bced247a838bc99217f347103c924dfb90611f3812364",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:05.981Z"
+  },
+  {
+    "relativePath": "src/cli/common.ts",
+    "summary": "Общие хелперы CLI: определение корня проекта, обёртка withContext, печать результатов синхронизации и обработка ошибок с редактированием секретов",
+    "role": "module",
+    "contentHash": "260de7f4ffa74ee0ff10ec1b0bf0380e808288f053e50acebcfc39ff96790ca8",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:31.470Z"
+  },
+  {
+    "relativePath": "src/cli/compose.ts",
+    "summary": "Генерация docker-compose.yml: образы Qdrant и Typesense, порты только на loopback, healthcheck, постоянные volume и политика перезапуска",
+    "role": "module",
+    "contentHash": "b068873b23fc078bb14a0970aeaa698ac003156b61c811615eae829b8addb0dc",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:33.765Z"
+  },
+  {
+    "relativePath": "src/cli/docker.ts",
+    "summary": "Обёртка над docker compose: проверка доступности Docker, запуск и остановка сервисов, состояние контейнеров",
+    "role": "module",
+    "contentHash": "66fd46ed9e9a70f4d686ad06bbf49680307060bbcc58943b85911d30794ae6fa",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:36.044Z"
+  },
+  {
+    "relativePath": "src/cli/index.ts",
+    "summary": "Точка входа CLI memory: регистрация всех команд (init, index, search, mcp и др.) через commander с обработкой ошибок.",
+    "role": "entry",
+    "contentHash": "54280810025f03ea41cbe8a42296f147460307d90ca54deac6d9b1e6c425cad9",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:03.110Z"
+  },
+  {
+    "relativePath": "src/cli/scaffold.ts",
+    "summary": "Идемпотентная инициализация .memory/: каталоги, config, .env, docker-compose, .gitignore, mcp.example.json и правила .memoryignore по умолчанию.",
+    "role": "module",
+    "contentHash": "ef2c69db64a1cb3091f9623abc02a62a022848463a3a06b9ff4cb7789e7ceb97",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:00.192Z"
+  },
+  {
+    "relativePath": "src/docs/generate.ts",
+    "summary": "Генерация документации проекта из индекса: структура, файлы и коммит, записываются в каталог .memory",
+    "role": "module",
+    "contentHash": "3a59b14c91434812a5774009ba1b0e70db389b0677d41ec6ba7106e0d172fc37",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:43.280Z"
+  },
+  {
+    "relativePath": "src/embeddings/factory.ts",
+    "summary": "Создание провайдера эмбеддингов по приоритету env > .memory/.env > config.json; без ключа и локального endpoint возвращает NullEmbeddingProvider.",
+    "role": "module",
+    "contentHash": "72ff9db3159a608fd8eccd4613e44950510afaf933721d16aa96e60c518e4b91",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:08.860Z"
+  },
+  {
+    "relativePath": "src/embeddings/openai.ts",
+    "summary": "Клиент OpenAI-совместимого API эмбеддингов (OpenAI, Ollama, LM Studio, vLLM): батчи, проверка доступности, редактирование ключей в логах",
+    "role": "module",
+    "contentHash": "c406c27670e766a9aeb0c55b6fb427301a2e8f3e727e047afe15006cd0f12c78",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:48.605Z"
+  },
+  {
+    "relativePath": "src/embeddings/provider.ts",
+    "summary": "Интерфейс EmbeddingProvider и NullEmbeddingProvider: заглушка, при которой семантический поиск выключен, а лексический продолжает работать",
+    "role": "module",
+    "contentHash": "a1f578b095e41336466fb2287a96bd4ba5878fcf33552d8deb1cfe34a5bfbe28",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:51.086Z"
+  },
+  {
+    "relativePath": "src/indexing/chunker.ts",
+    "summary": "Разбиение файла на чанки по объявлениям (функции, классы, методы) и по строкам; для отступных языков используется индентация",
+    "role": "module",
+    "contentHash": "1ceded5d06b647ddef24b1bec3abc2332b3f39cfacde1b207b238632e95c7b88",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:53.500Z"
+  },
+  {
+    "relativePath": "src/indexing/embed-pending.ts",
+    "summary": "Батчевое вычисление эмбеддингов для чанков с embedded=0 между файлами; при сбое чанки остаются в манифесте до следующего sync.",
+    "role": "module",
+    "contentHash": "7a1c4c7080a3eb8876513d085775319e9cf267773d9656b23414f95f1cf72c6a",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:03:51.097Z"
+  },
+  {
+    "relativePath": "src/indexing/extract.ts",
+    "summary": "Извлечение импортов и экспортов из исходного кода по языку через регулярные выражения из rules.ts",
+    "role": "module",
+    "contentHash": "d9c64e2cd94e199d846fa187be90b312598fc870092407dabc134bfaad681643",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:27:56.944Z"
+  },
+  {
+    "relativePath": "src/indexing/file-indexer.ts",
+    "summary": "Индексация одного файла: чанки, символы, импорты и связи в SQLite и Typesense; эмбеддинги отложены, аннотация используется только при совпадении хеша.",
+    "role": "module",
+    "contentHash": "01496099752d92660028f73a436aefd455dbc254accfba345f9d734b62df5ffa",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:03:54.521Z"
+  },
+  {
+    "relativePath": "src/indexing/rebuild-relations.ts",
+    "summary": "Пересчёт связей между файлами только по данным манифеста, без чтения файлов, чтобы учесть добавленные и удалённые файлы",
+    "role": "module",
+    "contentHash": "8d4820c1dfbb8299b4eb2e265cfb079f0f17f4877b47056890c168858a4a81eb",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:01.656Z"
+  },
+  {
+    "relativePath": "src/indexing/relations.ts",
+    "summary": "Построение связей между файлами: резолв импортов и путей, связи пакетов, тест↔исходник по имени; PathIndex для поиска путей.",
+    "role": "module",
+    "contentHash": "95f84b61b3242adc8d7c01e75b87b9cd14568fc5b618ffd347483dba31529e0d",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:03:57.237Z"
+  },
+  {
+    "relativePath": "src/indexing/rules.ts",
+    "summary": "Правила извлечения объявлений и импортов по языкам: регулярные выражения для символов, чанков и импортов (TS, PHP, Python, Go, Rust, Java и др.).",
+    "role": "config",
+    "contentHash": "f85cc3383c5a0348acc7fe47ad331011c67a25ce48f1aab9d1ba741f5ce94f1f",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:12:26.906Z"
+  },
+  {
+    "relativePath": "src/indexing/sync.ts",
+    "summary": "Синхронизация индекса: поиск изменений (stat, затем хеш), удаление, поиск переименований, параллельная индексация с checkpoint, батч-эмбеддинги и пересчёт связей.",
+    "role": "module",
+    "contentHash": "5ad456de3fb07be51713b41c98dce35c4f272418b4a9896c007c89ab239659ae",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:12:17.579Z"
+  },
+  {
+    "relativePath": "src/indexing/update.ts",
+    "summary": "Точечное обновление индекса по списку путей: проверка границ проекта, пропуск неиндексируемых файлов и переиндексация изменённых",
+    "role": "module",
+    "contentHash": "c800f3ea5f3e0e7f13b07b38bedd9a74cce97231afb41c69f39745ffc44ffd60",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:12.648Z"
+  },
+  {
+    "relativePath": "src/mcp/resources.ts",
+    "summary": "MCP-ресурсы: структура проекта, статус памяти и срезы файлов с проверкой редактирования секретов",
+    "role": "module",
+    "contentHash": "f0b0b9ff7753b44341320198e5e56092247c259318a9ced34f1e4fdef5859a90",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:14.905Z"
+  },
+  {
+    "relativePath": "src/mcp/result.ts",
+    "summary": "Формирование ответов MCP-инструментов: успешный результат и ошибки с редактированием секретов в тексте",
+    "role": "module",
+    "contentHash": "e78e7ad44f0e6799aaa9408b294a56375f5b670544ab2f9f2a150e3a35fb4ab3",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:17.276Z"
+  },
+  {
+    "relativePath": "src/mcp/server.ts",
+    "summary": "Запуск MCP-сервера памяти по stdio: регистрация инструментов и ресурсов, подключение транспорта",
+    "role": "entry",
+    "contentHash": "c8bc74f263a1b05381158c45a3066eae89e05e55dbd0b4267a9a591719ce803a",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:19.654Z"
+  },
+  {
+    "relativePath": "src/mcp/tools.ts",
+    "summary": "Регистрация MCP-инструментов памяти: поиск, контекст для задачи, связанные файлы, статус, синхронизация и обновление файлов, аннотации",
+    "role": "module",
+    "contentHash": "a75a74dee8c45778e5470236f08c9a759e0ed865c5ec2c30c782b2a9e46e7081",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:22.929Z"
+  },
+  {
+    "relativePath": "src/project/classify.ts",
+    "summary": "Определение языка по расширению и имени файла, признаки тестов, документации и конфигурации для индексации.",
+    "role": "module",
+    "contentHash": "a5b9427a5b791081c03b0e3eae7a13f2051b2e33cfb0c9f69d50664b99a7151f",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:17:44.280Z"
+  },
+  {
+    "relativePath": "src/project/config.ts",
+    "summary": "Конфигурация проекта в .memory: создание config.json и .env, выбор свободных портов, имя коллекции по пути проекта и загрузка настроек.",
+    "role": "config",
+    "contentHash": "7346712217abed500ed06397485cc00da32f25bd33de5463eeb26bc8190a5922",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:18:21.266Z"
+  },
+  {
+    "relativePath": "src/project/git.ts",
+    "summary": "Вспомогательные вызовы git через execFileSync: корень репозитория, ветка, текущий коммит и список изменённых путей",
+    "role": "module",
+    "contentHash": "b97a8e95566ffb751911720b8532ed9b60fcedef09cc5e9474039de5decf72c0",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:30.163Z"
+  },
+  {
+    "relativePath": "src/project/glob.ts",
+    "summary": "Преобразование gitignore-подобных шаблонов в регулярные выражения для путей относительно корня проекта",
+    "role": "module",
+    "contentHash": "0c5026ba2df435b54baacdc202ce9d1ffd1090f8ce74d9a26142672e214e1e82",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:32.746Z"
+  },
+  {
+    "relativePath": "src/project/paths.ts",
+    "summary": "Проверка путей: разрешение путей только внутри корня проекта с учётом симлинков, иначе ошибка выхода за пределы проекта",
+    "role": "module",
+    "contentHash": "6d98315bd1998aa0fc34eeba9c2b97ef7a3b72317269bf58c64cc5be0e754e8e",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:37.002Z"
+  },
+  {
+    "relativePath": "src/project/read-file.ts",
+    "summary": "Чтение фрагмента файла по строкам с проверкой размера, хэшем содержимого и редактированием секретов",
+    "role": "module",
+    "contentHash": "2d1dcce12e823e2b4a123296a4ed34b34cf3f7e3c8c742cefc812a29b4a03f92",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:39.461Z"
+  },
+  {
+    "relativePath": "src/project/root.ts",
+    "summary": "Определение корня проекта: корень git-репозитория, а если его нет, сам переданный каталог",
+    "role": "module",
+    "contentHash": "291b7599a0d9862444eacd6aab7493acdaef9dfd8fec2dcee3d74dc4d018d971",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:42.004Z"
+  },
+  {
+    "relativePath": "src/project/scan.ts",
+    "summary": "Сканирование файлов проекта с учётом исключений и .memoryignore: выбор индексируемых файлов, язык и хэши содержимого",
+    "role": "module",
+    "contentHash": "10bf714a23d37739ed056b3a701bc109c4a67f8e9c26b9fd267fd285f75ca726",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:44.667Z"
+  },
+  {
+    "relativePath": "src/project/status.ts",
+    "summary": "Сбор статуса памяти: состояние Qdrant и Typesense, число файлов и чанков, устаревшие и неиндексированные файлы",
+    "role": "module",
+    "contentHash": "8a78876240e2df63216bdba91e0864fc305b128063a3c26da53a4556b6857f0a",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:46.999Z"
+  },
+  {
+    "relativePath": "src/project/structure.ts",
+    "summary": "Построение дерева структуры проекта по индексу с количеством файлов в каждом каталоге",
+    "role": "module",
+    "contentHash": "faa5e479c3f43d80bdf55adb4f26914c765b84410e587dff09d325a57de44b6a",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:50.146Z"
+  },
+  {
+    "relativePath": "src/search/budget.ts",
+    "summary": "Перевод бюджета токенов в лимит символов для ответов поиска с ограничением размера контекста",
+    "role": "module",
+    "contentHash": "9ace2fdfbaaffb892de322a3e52af0b96094e11fc8046738eee2f6905f5a4647",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:52.616Z"
+  },
+  {
+    "relativePath": "src/search/context.ts",
+    "summary": "Сборка компактного контекста для задачи: результаты поиска, связанные файлы и сниппеты в пределах бюджета",
+    "role": "module",
+    "contentHash": "da31b63d686a015eba76405a8dbc53f373e5340a4c33b62d3273db6cf12a2abc",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:54.951Z"
+  },
+  {
+    "relativePath": "src/search/freshness.ts",
+    "summary": "Проверка актуальности индекса: сравнение хэшей файлов с текущим состоянием и формирование предупреждений о устаревании",
+    "role": "module",
+    "contentHash": "f8450919d4bc6cb362c64d3aba521ea579b1a0f3121d07c0acb1a7143d5bcd97",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:57.470Z"
+  },
+  {
+    "relativePath": "src/search/hybrid.ts",
+    "summary": "Гибридный поиск по памяти: лексический и семантический режимы, объединение кандидатов, ранжирование и предупреждения о свежести",
+    "role": "module",
+    "contentHash": "11adeee56e56c1c83700c70a58a4cc7ddc39c3ceeefe60e9810d6211d04a42f9",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:28:59.943Z"
+  },
+  {
+    "relativePath": "src/search/rank.ts",
+    "summary": "Ранжирование кандидатов поиска: объединение лексических и векторных оценок, бонусы по пути, модулю и символам",
+    "role": "module",
+    "contentHash": "3ef1d6fa8a44ebb446f7841799932525bd3c9420c414b2d7f934153b8775e82c",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:03.158Z"
+  },
+  {
+    "relativePath": "src/search/related.ts",
+    "summary": "Поиск файлов, связанных с заданным путём: импорты, тесты, документация и модуль, с проверкой границ проекта",
+    "role": "module",
+    "contentHash": "a98ad0bd54c994fd09813945393bb1704d01793bc6666d00d13645d11624a32b",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:05.513Z"
+  },
+  {
+    "relativePath": "src/search/snippet.ts",
+    "summary": "Токенизация запроса и выделение фрагментов текста вокруг совпадений, с редактированием секретов в сниппетах",
+    "role": "module",
+    "contentHash": "5abdbf84d84f54087c27ace203c2d9d5474700eb43ca5c58eb571a287e843bf4",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:08.059Z"
+  },
+  {
+    "relativePath": "src/security/policy.ts",
+    "summary": "Политика безопасности индексации: исключения по умолчанию (секреты, ключи, lock-файлы, сборка), запрещённые расширения и лимит размера файла.",
+    "role": "config",
+    "contentHash": "08d4d530f8ae097d078305f22f46df2957fcfc244c7c22d20df5608aa0a2c1e4",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:15:00.765Z"
+  },
+  {
+    "relativePath": "src/security/redact.ts",
+    "summary": "Редактирование секретов в тексте: приватные ключи, токены API и AWS-ключи заменяются маркерами перед выводом и записью",
+    "role": "module",
+    "contentHash": "a57380e91cd44c658ab30e40a22fe21fd367741a788fa1656f5fe9cb8382d415",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:13.456Z"
+  },
+  {
+    "relativePath": "src/shared/context.ts",
+    "summary": "Открытие контекста памяти: подключение манифеста SQLite, клиентов Typesense и Qdrant и провайдера эмбеддингов",
+    "role": "module",
+    "contentHash": "7bf4228ecf3697da45b6a2ab4f578f70ad4504da19b36baf2d0443c19a75ae65",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:16.825Z"
+  },
+  {
+    "relativePath": "src/shared/errors.ts",
+    "summary": "Класс MemoryError с кодом ошибки и отдельная ошибка выхода пути за пределы проекта",
+    "role": "module",
+    "contentHash": "1047376d710d8f7e3c68529d9f60222dab62cd691a56c379ea4695122fa55db9",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:19.200Z"
+  },
+  {
+    "relativePath": "src/shared/hash.ts",
+    "summary": "Хэширование: SHA-256 содержимого файла и стабильные идентификаторы чанков и UUID для векторного хранилища",
+    "role": "module",
+    "contentHash": "f92e21ac570acef2fe7f23fff79e235eef18d02ede8f644aa4b47b1a3f9ba041",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:21.875Z"
+  },
+  {
+    "relativePath": "src/shared/logger.ts",
+    "summary": "Файловый логгер с редактированием секретов: запись сообщений в лог-файл с созданием каталога при необходимости",
+    "role": "module",
+    "contentHash": "f7221a79c7a5b7ee26d524b2de5c46166a052aa6cf5e060b144cc9a8efb1bf49",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:24.336Z"
+  },
+  {
+    "relativePath": "src/shared/types.ts",
+    "summary": "Общие типы памяти: записи файлов, чанков, символов, связей, результаты поиска и режимы поиска",
+    "role": "module",
+    "contentHash": "4ed5ca29149ac20b05d3fa00df3aab15a663fb0e200016b664b761c3bd972b32",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:26.670Z"
+  },
+  {
+    "relativePath": "src/storage/manifest.ts",
+    "summary": "Канонический манифест на SQLite (node:sqlite): файлы, чанки, символы, связи, аннотации, checkpoint и очередь эмбеддингов; Qdrant и Typesense строятся из него.",
+    "role": "module",
+    "contentHash": "e0dea9efc3f5cb72f5c6cf9ea1ff788c4749a5ca6c95eca38722c0868ea45601",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:12:32.105Z"
+  },
+  {
+    "relativePath": "src/storage/qdrant.ts",
+    "summary": "Клиент Qdrant для векторного хранилища: создание коллекции, запись векторов чанков, векторный поиск и проверка состояния",
+    "role": "module",
+    "contentHash": "d1a95c7a7a29a31de082774f3c286ee7ba4d0cb97311dc2f4b1810bae1b1bdda",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:32.475Z"
+  },
+  {
+    "relativePath": "src/storage/schema.ts",
+    "summary": "SQL-схема манифеста SQLite: файлы, чанки, символы, импорты, экспорты, связи, запуски индексации, ошибки и аннотации.",
+    "role": "config",
+    "contentHash": "8d8d92adcc424f76edcfd9db6ccc91f4a2e9e23ac025b989859c1f4284682527",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:16:37.897Z"
+  },
+  {
+    "relativePath": "src/storage/typesense.ts",
+    "summary": "Клиент Typesense для полнотекстового поиска: коллекция документов, индексация чанков и файлов, поиск по пути и символам",
+    "role": "module",
+    "contentHash": "d0e995c9da85c58b55433d8049fae672a7f4d97eddfdace414684520f25d86ae",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:37.161Z"
+  },
+  {
+    "relativePath": "test/integration/e2e.test.ts",
+    "summary": "Сквозной интеграционный тест CLI и памяти: инициализация временного проекта, синхронизация, поиск и проверка результатов",
+    "role": "test",
+    "contentHash": "12dc92329921538adaf09daf1b9fc0ad5ba18cb590fb0dc41e4dfae769a72463",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:39.553Z"
+  },
+  {
+    "relativePath": "test/unit/agents.test.ts",
+    "summary": "Юнит-тесты installAgent и parseAgents: запись конфигов для всех агентов, идемпотентность codex-блока, глобальный режим и отказ при ручном сервере.",
+    "role": "test",
+    "contentHash": "bc3857e322da9679b0647f25d8b405f199aad476702ae4019f20765f5fd022b4",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:11.576Z"
+  },
+  {
+    "relativePath": "test/unit/annotate.test.ts",
+    "summary": "Модульные тесты записи аннотаций файлов: сохранение, проверка хэша содержимого и обработка неиндексированных путей",
+    "role": "test",
+    "contentHash": "bfd69638e3ac851f02b0ae327616512389e555f9a444fb924eb57a237d24ee3b",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:42.819Z"
+  },
+  {
+    "relativePath": "test/unit/annotations.test.ts",
+    "summary": "Модульные тесты хранения аннотаций в манифесте: создание, обновление и выборка аннотаций по путям",
+    "role": "test",
+    "contentHash": "ab3f57f8d7ed5a95492f87d22fc2479d948287d0c50d59310ebbaff4267e98ec",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:45.140Z"
+  },
+  {
+    "relativePath": "test/unit/classify.test.ts",
+    "summary": "Тесты определения языка .astro и индексируемости src/*.astro без исключения как служебной папки инструментов.",
+    "role": "test",
+    "contentHash": "d16c18f408c04803f7988487351d7ef9701c503933b62b02abf9849d553feb0c",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:14.219Z"
+  },
+  {
+    "relativePath": "test/unit/default-excludes.test.ts",
+    "summary": "Тесты встроенных исключений: служебные папки агентов, lock-файлы и минифицированные файлы исключаются, исходники и README остаются.",
+    "role": "test",
+    "contentHash": "77a2e1d41600d6419040f370306a07adf9904f11a2daf673461424f59f312c66",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:16.997Z"
+  },
+  {
+    "relativePath": "test/unit/embed-pending.test.ts",
+    "summary": "Тесты embedPending: батчинг чанков между файлами по 96, лимит параллельных запросов, сохранение pending при сбое и доиндексация при повторе.",
+    "role": "test",
+    "contentHash": "785086b048d5ed8304d7a84fd1c862e070a83345d36d21215f45f0755931e9c6",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:19.959Z"
+  },
+  {
+    "relativePath": "test/unit/env.test.ts",
+    "summary": "Модульные тесты файла окружения .memory/.env: создание, чтение и сохранение существующих значений",
+    "role": "test",
+    "contentHash": "946d2f33b4124db29ec9ea58b1651319ea9f5a36baaab0485c9a9081c50c89f0",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:47.502Z"
+  },
+  {
+    "relativePath": "test/unit/mcp-install.test.ts",
+    "summary": "Тесты команды memory mcp install: выбор агентов, идемпотентность, сохранение чужих серверов, ошибки неизвестного агента и глобальной установки.",
+    "role": "test",
+    "contentHash": "18ea981ecd53a70741cf5c6b0e7e01c8b4621bb4c6aaff08d9ee0b617e250be7",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:22.708Z"
+  },
+  {
+    "relativePath": "test/unit/pending-embeddings.test.ts",
+    "summary": "Тесты манифеста для очереди эмбеддингов: выборка unembedded-чанков с полями payload, лимит, отметка embedded и выдача аннотации только при совпадении хеша.",
+    "role": "test",
+    "contentHash": "10e0ba902137d0b998b7c32ff3851efa3d30cba44f3a6b15b638ff757e14fd34",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:25.567Z"
+  },
+  {
+    "relativePath": "test/unit/search-annotations.test.ts",
+    "summary": "Модульные тесты поиска по аннотациям: нахождение файлов по описанию и роли в результатах поиска",
+    "role": "test",
+    "contentHash": "dee85c82159fe8b531f420985d591fcd31669510efbc32018fa27b1fb133fa92",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:50.082Z"
+  },
+  {
+    "relativePath": "test/unit/security.test.ts",
+    "summary": "Модульные тесты безопасности: редактирование секретов, исключения путей, запрет выхода за пределы проекта и границы чанкера",
+    "role": "test",
+    "contentHash": "9399fc0ecf5d7a4172953775da3aa251d2d234b630e95185edaa4a90d6d7d317",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:52.500Z"
+  },
+  {
+    "relativePath": "test/unit/sync-checkpoint.test.ts",
+    "summary": "Тесты syncProject: параллельная индексация не больше indexConcurrency, однократный вызов батч-эмбеддингов и возобновление с сохранённого checkpoint.",
+    "role": "test",
+    "contentHash": "df34011fae4fa44f58f34864a0bca397e122e80dbd7c386d8a69f3fe8ccf9074",
+    "author": "agent",
+    "updatedAt": "2026-10-14T17:04:28.448Z"
+  },
+  {
+    "relativePath": "tsconfig.json",
+    "summary": "Конфиг TypeScript: сборка src в dist, строгий режим, модули NodeNext, типы node; include только src",
+    "role": "config",
+    "contentHash": "a0451bac79829a0c459a23f5f506dbc04209cfb9ef7032034152d82a8b6d5280",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:25:41.799Z"
+  },
+  {
+    "relativePath": "vitest.config.ts",
+    "summary": "Конфигурация Vitest: таймауты тестов и подключение модульных и интеграционных тестов из каталога test",
+    "role": "config",
+    "contentHash": "b085980ede0abce66e8bdf1fa6791cfa75c20c06b2275e6d2bff1cadc1c4faf0",
+    "author": "agent",
+    "updatedAt": "2026-10-14T11:29:55.913Z"
+  }
+]
